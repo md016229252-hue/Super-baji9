@@ -1,0 +1,9 @@
+{
+  "name": "SUPER BAJI 9",
+  "short_name": "SUPER BAJI 9",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b091a",
+  "theme_color": "#0a0704"
+}
