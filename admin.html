@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b1c">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://master-c5e9f-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin>
+<link rel="dns-prefetch" href="//www.gstatic.com">
+<title>BETBAJI777 • NX Admin Control</title>
+<style>
+:root{--bg:#060918;--panel:#10162b;--panel2:#151d37;--line:#283454;--text:#f4f7ff;--muted:#9aa8c7;--cyan:#31e7ff;--purple:#9c6bff;--pink:#ff4db8;--green:#34e6a2;--red:#ff5c78;--gold:#ffd66b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+
+.ambient-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(circle at 12% 15%, rgba(49,231,255,.12) 0%, transparent 38%),
+  radial-gradient(circle at 88% 20%, rgba(255,77,184,.12) 0%, transparent 40%),
+  radial-gradient(circle at 50% 88%, rgba(156,107,255,.14) 0%, transparent 45%),
+  #060918}
+
+h1,h2,h3,p{margin-top:0}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.field{display:flex;flex-direction:column;gap:7px;margin:15px 0;text-align:left}
+.field label{font-size:13px;color:#c6d0ee;font-weight:600}
+.field input,.field select,.field textarea{width:100%;border:1px solid #344163;border-radius:13px;padding:12px 14px;background:#080d1f;color:var(--text);outline:none;transition:border-color .16s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
+
+.btn{padding:11px 15px;border-radius:12px;font-weight:800;color:#071021;background:linear-gradient(100deg,var(--cyan),#9cf7ff);box-shadow:0 5px 16px #31e7ff1c;transition:transform .16s,filter .16s;will-change:transform}.btn:hover{transform:translateY(-1.5px);filter:brightness(1.08)}.btn.secondary{color:#f4f7ff;background:#252e4e;border:1px solid #3b496f;box-shadow:none}.btn.purple{color:#fff;background:linear-gradient(100deg,#7656f7,#bd69ff)}.btn.green{color:#062015;background:linear-gradient(100deg,#31dfa0,#a4ffcf)}.btn.red{color:#fff;background:linear-gradient(100deg,#ff496f,#ff7d89)}.btn.small{font-size:12px;padding:8px 10px;border-radius:9px}
+.notice{padding:11px 12px;border-radius:12px;border:1px solid #594c25;background:#332b18;color:#ffe7a2;font-size:12px;line-height:1.6;margin-top:14px}
+
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{width:min(420px,100%);background:linear-gradient(145deg,#151d37,#0d1328);border:1px solid rgba(68,86,140,.55);border-radius:24px;padding:26px 22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.login-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.login-head .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));color:#fff}
+.login-err{margin-top:12px;padding:10px 12px;border-radius:11px;background:#421e2a;border:1px solid #7a2e45;color:#ffc2cf;font-size:12.5px;line-height:1.5}
+
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.sidebar{padding:22px 16px;background:#090d20;border-right:1px solid rgba(69,85,138,.45);position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 7px 22px}
+.brand .logo{width:44px;height:44px;border-radius:14px;margin:0;font-size:17px;font-weight:900;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));color:#fff;box-shadow:0 0 18px rgba(138,104,255,.45)}
+.brand strong{display:block;letter-spacing:.5px;color:#fff}
+.brand small{color:var(--cyan);font-size:10px;letter-spacing:2px}
+
+.nav{display:grid;gap:8px}
+.nav button{text-align:left;color:#b7c2e1;padding:13px 14px;background:transparent;border:1px solid transparent;border-radius:13px;display:flex;align-items:center;gap:11px;transition:background .16s,color .16s,border-color .16s}
+.nav button.active,.nav button:hover{color:white;background:linear-gradient(100deg,rgba(49,231,255,.16),rgba(156,107,255,.18));border-color:rgba(49,231,255,.45);box-shadow:inset 3px 0 var(--cyan)}
+.nav .ico{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#242c4c}
+
+.sidebar-bottom{position:absolute;left:16px;right:16px;bottom:18px}.sidebar-bottom .muted{font-size:11px}
+.main{min-width:0;padding:24px clamp(14px,3vw,34px) 50px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.topbar h1{font-size:clamp(21px,3vw,29px);margin:0;background:linear-gradient(90deg,#ffffff,#31e7ff,#ff4db8);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:textShine 6s linear infinite}
+@keyframes textShine{to{background-position:200% center}}
+.topbar p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.live{display:flex;align-items:center;gap:8px;color:#a9ffe0;font-size:12px;border:1px solid rgba(52,230,162,.45);background:linear-gradient(120deg,#12382f,#102a42);padding:9px 14px;border-radius:30px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+
+.page{display:none;animation:fadeup .22s ease-out}.page.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+
+.stat,.card{background:linear-gradient(145deg,#151d37,#0d1328);border:1px solid rgba(68,86,140,.45);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.28);position:relative;overflow:hidden;transition:border-color .18s}
+.stat:hover,.card:hover{border-color:rgba(49,231,255,.45)}
+.stat{padding:18px}
+.stat:after{content:"";position:absolute;right:-18px;top:-24px;width:78px;height:78px;border-radius:50%;background:var(--glow,#31e7ff);filter:blur(28px);opacity:.28;pointer-events:none}
+
+.stat .slabel{font-size:12px;color:var(--muted)}
+.stat .value{font-size:clamp(21px,2.5vw,30px);font-weight:900;margin:8px 0 2px;letter-spacing:-.5px;color:#fff}
+.stat .foot{font-size:11px;color:#a4b2d4}
+.stat:nth-child(2){--glow:var(--purple)}
+.stat:nth-child(3){--glow:var(--green)}
+.stat:nth-child(4){--glow:var(--pink)}
+
+.promo-banner{margin-bottom:18px;border:1px solid rgba(52,230,162,.5);background:linear-gradient(120deg,rgba(32,201,151,.16),rgba(156,107,255,.14),rgba(49,231,255,.12))}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{padding:19px;margin-bottom:16px;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.card h2{font-size:16px;margin:0}.pill{font-size:11px;border-radius:30px;padding:5px 9px;background:#222b4a;color:#cbd5f5;border:1px solid #39466d}.table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #27314e;font-size:12px;vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#94a4c9;font-weight:700}td{color:#e2e8fa}tbody tr:hover{background:#ffffff06}.status{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800;background:#302a1a;color:#ffe08a}.status.approved,.status.success{background:#123a2f;color:#7df7c1}.status.rejected,.status.failed{background:#421e2a;color:#ff9aaa}.status.processing{background:#22284a;color:#b9bfff}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.filters input,.filters select{background:#0a1022;color:white;border:1px solid #33405f;padding:10px 11px;border-radius:10px;min-width:120px}.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+.settings-method{border:1px solid #343e63;border-radius:16px;padding:16px;margin-bottom:14px;background:#0c1328}.method-title{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:900}.method-badge{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;font-size:12px;color:white;background:linear-gradient(135deg,#e83e8c,#8d3ef1)}.method-badge.nagad{background:linear-gradient(135deg,#ef3340,#ff7e3d)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row-actions{display:flex;gap:7px;flex-wrap:wrap}.amount{font-weight:900;color:#9dffe0}
+
+.popup-overlay{position:fixed;inset:0;background:rgba(4,7,18,.74);display:grid;place-items:center;padding:20px;z-index:9999;animation:fadeInOverlay .16s ease-out}
+@keyframes fadeInOverlay{from{opacity:0}to{opacity:1}}
+.popup-glow{width:min(400px,100%);border-radius:26px;padding:2.5px;background:linear-gradient(130deg,#31e7ff,#34e6a2,#ffd66b,#ff4db8,#9c6bff,#31e7ff);background-size:280% 280%;animation:borderShimmer 3.5s linear infinite, popFast .24s cubic-bezier(.22,1,.36,1);box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 32px rgba(49,231,255,.3);will-change:transform,opacity}
+@keyframes borderShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.popup-glow.error{background:linear-gradient(130deg,#ff496f,#ff922b,#ff4db8,#ff496f);background-size:280% 280%;box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 32px rgba(255,73,111,.35)}
+.popup-glow.confirm{background:linear-gradient(130deg,#ffd66b,#31e7ff,#9c6bff,#ff4db8,#ffd66b);background-size:280% 280%;box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 32px rgba(255,214,107,.3)}
+@keyframes popFast{0%{opacity:0;transform:scale(.85) translateY(12px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.popup-box{background:linear-gradient(160deg,#131b3a,#0a0f24);border-radius:24px;padding:24px 20px;text-align:center;position:relative;overflow:hidden}
+.popup-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:linear-gradient(135deg,rgba(52,230,162,.22),rgba(49,231,255,.22));border:2px solid #34e6a2;color:#7df7c1;box-shadow:0 0 20px rgba(52,230,162,.35)}
+.popup-glow.error .popup-icon{background:linear-gradient(135deg,rgba(255,73,111,.25),rgba(255,146,43,.2));border-color:#ff5c78;color:#ff8fa3;box-shadow:0 0 20px rgba(255,92,120,.4)}
+.popup-glow.confirm .popup-icon{background:linear-gradient(135deg,rgba(255,214,107,.22),rgba(49,231,255,.22));border-color:#ffd66b;color:#ffe08a;box-shadow:0 0 20px rgba(255,214,107,.35)}
+.popup-title{font-size:19px;font-weight:900;margin:0 0 8px;color:#fff}
+.popup-msg{font-size:13.5px;color:#dbe5ff;line-height:1.6;margin:0 0 14px}
+.popup-input{width:100%;border:1px solid #3c4d7a;border-radius:12px;padding:11px 13px;background:#070c1c;color:#fff;font-size:13px;outline:none;margin-bottom:14px;resize:vertical;min-height:76px}
+.popup-input:focus{border-color:var(--cyan)}
+.popup-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.popup-btn{padding:10px 22px;border-radius:12px;font-weight:800;font-size:13px;color:#061124;background:linear-gradient(90deg,#31e7ff,#34e6a2);box-shadow:0 6px 18px rgba(52,230,162,.3);transition:transform .16s,filter .16s}
+.popup-glow.error .popup-btn{color:#fff;background:linear-gradient(90deg,#ff496f,#ff7d89);box-shadow:0 6px 18px rgba(255,73,111,.3)}
+.popup-glow.confirm .popup-btn{color:#061124;background:linear-gradient(90deg,#34e6a2,#31e7ff);box-shadow:0 6px 18px rgba(52,230,162,.3)}
+.popup-cancel-btn{padding:10px 18px;border-radius:12px;font-weight:800;font-size:13px;color:#e2e8fa;background:#232d4d;border:1px solid #3c4b7a;transition:transform .16s,filter .16s}
+.popup-btn:hover,.popup-cancel-btn:hover{transform:translateY(-1.5px);filter:brightness(1.08)}
+.popup-bar{position:absolute;bottom:0;left:0;height:3.5px;background:linear-gradient(90deg,#31e7ff,#34e6a2,#ffd66b);width:100%;animation:barShrink 2.5s linear forwards}
+.popup-glow.error .popup-bar{background:linear-gradient(90deg,#ff496f,#ff922b)}
+@keyframes barShrink{from{width:100%}to{width:0%}}
+
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:210px minmax(0,1fr)}.sidebar{padding:18px 12px}}@media(max-width:760px){.app{display:block}.sidebar{position:static;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #222d4c}.brand{padding:4px 5px 12px}.brand .logo{width:37px;height:37px}.nav{display:flex;overflow:auto;gap:7px}.nav button{flex:0 0 auto;padding:9px 11px;font-size:12px;white-space:nowrap}.nav .ico{width:23px;height:23px}.sidebar-bottom{display:none}.main{padding:18px 12px 35px}.topbar{align-items:flex-start}.live{font-size:10px;padding:7px 9px}.grid2,.two{grid-template-columns:1fr}.card{padding:14px}.stats{gap:9px}.stat{padding:13px;border-radius:15px}.stat .value{font-size:23px}.topbar h1{font-size:22px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.request-cards{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}.request-card{min-width:0;border:1px solid #303c60;background:linear-gradient(145deg,#151e39,#0c1227);border-radius:16px;padding:14px;overflow-wrap:anywhere}.request-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.request-card-amount{font-size:22px;font-weight:900;color:#9dffe0;margin:8px 0 12px}.request-card-amount small{font-size:12px;color:#a7b4d3}.request-card-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.request-card-grid>div{min-width:0;display:flex;flex-direction:column;gap:4px}.request-card small,.request-card-meta{color:#9aa8c7;font-size:11px}.request-card code{color:#a9dfff;overflow-wrap:anywhere;font-size:11px}.request-card-info{line-height:1.9;margin-top:11px;padding:11px;border-radius:11px;background:#080e20;color:#dbe5ff;font-size:12.5px;border:1px solid #1f2b49}.request-card-meta{margin-top:10px}.request-admin-message{margin-top:10px;padding:10px 12px;border-radius:10px;background:#421e2a;border:1px solid #7a2e45;color:#ffc2cf;font-size:12.5px;line-height:1.55}.request-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.request-actions .btn{flex:1 1 120px;white-space:normal;line-height:1.35;min-height:40px}
+</style>
+</head>
+<body>
+<div class="ambient-bg"></div>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-head">
+      <div class="logo">NX</div>
+      <div>
+        <h2 style="margin:0;font-size:20px">BETBAJI777 Admin Login</h2>
+        <p class="muted" style="margin:2px 0 0">অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+      </div>
+    </div>
+    <form id="adminLoginForm">
+      <div class="field">
+        <label for="adminEmail">অ্যাডমিন ইমেইল</label>
+        <input id="adminEmail" type="email" required autocomplete="email" placeholder="admin@example.com">
+      </div>
+      <div class="field">
+        <label for="adminPassword">পাসওয়ার্ড</label>
+        <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড লিখুন">
+      </div>
+      <button id="adminLoginBtn" class="btn" type="submit" style="width:100%">লগইন করুন</button>
+      <div id="loginError" class="login-err hidden"></div>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">NX</div><div><strong>BETBAJI777</strong><small>ADMIN NX</small></div></div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span> ড্যাশবোর্ড</button>
+      <button data-page="requests"><span class="ico">⇄</span> ডিপোজিট / উইথড্র</button>
+      <button data-page="payments"><span class="ico">৳</span> পেমেন্ট নম্বর</button>
+      <button data-page="balance" style="background:linear-gradient(100deg,#087f5b,#20c997);color:#fff;font-weight:800;box-shadow:0 5px 18px #20c99735"><span class="ico">＋</span> 💰 ব্যালেন্স এড করুন</button>
+      <button data-page="turnover" type="button"><span class="ico">↻</span> UID টার্নওভার</button>
+      <button data-page="account-tools" type="button"><span class="ico">🔐</span> UID অ্যাকাউন্ট / পাসওয়ার্ড রিসেট</button>
+      <button data-page="user-control" type="button"><span class="ico">🚫</span> অ্যাকাউন্ট ব্লক / মেসেজ</button>
+      <button data-page="bonuses" type="button"><span class="ico">🎁</span> বোনাস ম্যানেজমেন্ট</button>
+    </nav>
+    <div class="sidebar-bottom"><p class="muted">Realtime Server • NX Security</p></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><h1 id="pageTitle">ড্যাশবোর্ড</h1><p>ওয়েবসাইটের সঙ্গে লাইভ ডেটা সিঙ্ক করা হচ্ছে</p></div>
+      <div class="topbar-right">
+        <div class="live"><span class="dot"></span><span id="connectionText">সংযোগ হচ্ছে…</span></div>
+        <button id="logoutBtn" class="btn small secondary" type="button">লগআউট</button>
+      </div>
+    </header>
+
+    <section id="page-dashboard" class="page active">
+      <div class="stats">
+        <div class="stat"><div class="slabel">মোট কাস্টমার</div><div class="value" id="statUsers">—</div><div class="foot">সক্রিয় অ্যাকাউন্ট</div></div>
+        <div class="stat"><div class="slabel">পেন্ডিং ডিপোজিট</div><div class="value" id="statDeposits">—</div><div class="foot">অনুমোদনের অপেক্ষায়</div></div>
+        <div class="stat"><div class="slabel">পেন্ডিং উইথড্র</div><div class="value" id="statWithdrawals">—</div><div class="foot">প্রসেস করার অপেক্ষায়</div></div>
+        <div class="stat"><div class="slabel">কাস্টমারদের মোট ব্যালেন্স</div><div class="value" id="statBalance">৳—</div><div class="foot">সর্বমোট ব্যালেন্স</div></div>
+      </div>
+      <div class="card promo-banner"><div class="card-head"><h2>💰 কাস্টমারের ব্যালেন্স যোগ করতে চান?</h2><button class="btn green" data-goto="balance">এখানে ক্লিক করুন →</button></div><p class="muted">কাস্টমারের UID লিখে টাকার পরিমাণ দিন, তারপর “ব্যালেন্স যোগ করুন (+)” নির্বাচন করে ব্যালেন্স আপডেট করুন।</p></div>
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h2>সাম্প্রতিক ডিপোজিট</h2><button class="btn small secondary" data-goto="requests">সব দেখুন</button></div><div id="recentDeposits" class="table-wrap"><div class="empty">ডেটা লোড হচ্ছে…</div></div></div>
+        <div class="card"><div class="card-head"><h2>সাম্প্রতিক উইথড্র</h2><button class="btn small secondary" data-goto="requests">সব দেখুন</button></div><div id="recentWithdrawals" class="table-wrap"><div class="empty">ডেটা লোড হচ্ছে…</div></div></div>
+      </div>
+    </section>
+
+    <section id="page-requests" class="page">
+      <div class="card">
+        <div class="card-head"><h2>কাস্টমার রিকোয়েস্ট ও হিস্টরি</h2><div class="row-actions"><button class="btn secondary small" id="refreshRequestsBtn" type="button">রিফ্রেশ</button><span class="pill" id="requestCount">0 রিকোয়েস্ট</span></div></div>
+        <div class="filters">
+          <select id="requestType"><option value="all">সব রিকোয়েস্ট</option><option value="deposit">শুধু ডিপোজিট</option><option value="withdrawal">শুধু উইথড্র</option></select>
+          <select id="requestStatus"><option value="all">সব স্ট্যাটাস</option><option value="pending">পেন্ডিং</option><option value="processing">প্রসেসিং</option><option value="approved">সাকসেসফুল</option><option value="rejected">ক্যানসেল / রিজেক্ট</option></select>
+          <input id="requestSearch" placeholder="UID / নম্বর / TrxID / Order ID খুঁজুন">
+        </div>
+        <div id="allRequests" class="table-wrap"><div class="empty">রিকোয়েস্ট লোড হচ্ছে…</div></div>
+      </div>
+    </section>
+
+    <section id="page-payments" class="page">
+      <div class="card"><div class="card-head"><h2>বিকাশ ও নগদ নম্বর সেটিংস</h2><span class="pill">Live website settings</span></div>
+        <p class="muted">Personal নম্বর শুধু Send Money গেটওয়েতে এবং Agent নম্বর Cash Out গেটওয়েতে দেখাবে। যত খুশি নম্বর দিন—প্রতি লাইনে একটি অথবা কমা দিয়ে আলাদা করুন। ব্যবহারকারী প্রতিবার গেটওয়েতে ঢুকলে পরের নম্বরটি দেখবে।</p>
+        <div class="settings-method">
+          <div class="method-title"><span class="method-badge">bK</span> বিকাশ</div>
+          <div class="two">
+            <div class="field"><label>বিকাশ Personal নম্বর</label><textarea id="bkashPersonal" rows="3" placeholder="প্রতি লাইনে একটি নম্বর অথবা কমা দিয়ে আলাদা করুন"></textarea></div>
+            <div class="field"><label>বিকাশ Agent নম্বর</label><textarea id="bkashAgent" rows="3" placeholder="প্রতি লাইনে একটি নম্বর অথবা কমা দিয়ে আলাদা করুন"></textarea></div>
+          </div>
+        </div>
+        <div class="settings-method">
+          <div class="method-title"><span class="method-badge nagad">N</span> নগদ</div>
+          <div class="two">
+            <div class="field"><label>নগদ Personal নম্বর</label><textarea id="nagadPersonal" rows="3" placeholder="প্রতি লাইনে একটি নম্বর অথবা কমা দিয়ে আলাদা করুন"></textarea></div>
+            <div class="field"><label>নগদ Agent নম্বর</label><textarea id="nagadAgent" rows="3" placeholder="প্রতি লাইনে একটি নম্বর অথবা কমা দিয়ে আলাদা করুন"></textarea></div>
+          </div>
+        </div>
+        <div class="row-actions"><button class="btn" id="savePayments">সেটিংস সেভ করুন</button><button class="btn secondary" id="reloadPayments">সার্ভার থেকে রিলোড</button></div>
+      </div>
+    </section>
+
+    <section id="page-balance" class="page">
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h2>কাস্টমার ব্যালেন্স এড / ডিডাক্ট</h2><span class="pill">UID required</span></div>
+          <form id="balanceForm">
+            <div class="field"><label>কাস্টমার UID</label><div style="display:flex;gap:8px"><input id="balanceUid" required placeholder="ওয়েবসাইটের UID লিখুন" style="flex:1;min-width:0"><button class="btn secondary" type="button" id="lookupBalanceBtn">ব্যালেন্স দেখুন</button></div></div>
+            <div id="balanceLookupResult" class="notice" style="display:none;margin:0 0 14px"></div>
+            <div class="field"><label>পরিমাণ (৳)</label><input id="balanceAmount" required type="number" min="0.01" step="0.01" placeholder="যেমন: 500"></div>
+            <div class="field"><label>অ্যাকশন</label><select id="balanceAction"><option value="add">ব্যালেন্স যোগ করুন (+)</option><option value="subtract">ব্যালেন্স কমান (−)</option></select></div>
+            <div class="field"><label>নোট / কারণ</label><input id="balanceNote" placeholder="যেমন: Admin adjustment"></div>
+            <button class="btn green" type="submit">ব্যালেন্স আপডেট করুন</button>
+          </form>
+        </div>
+        <div class="card"><div class="card-head"><h2>দ্রুত নির্দেশনা</h2></div><p class="muted">১. কাস্টমারের সঠিক UID দিন।<br><br>২. যোগ বা কমানোর আগে বর্তমান ব্যালেন্স যাচাই করুন।<br><br>৩. প্রতিটি অ্যাডজাস্টমেন্ট সিস্টেম লগে সংরক্ষিত হয়।<br><br>৪. ডিপোজিট অনুমোদন করলে জমা অর্থ (এবং রিকোয়েস্টে bonusAmount থাকলে সেটিও) ব্যালেন্সে যোগ হবে। উইথড্র রিজেক্ট করলে কাটা অর্থ ফেরত যাবে।</p></div>
+      </div>
+    </section>
+
+    <section id="page-turnover" class="page">
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h2>UID টার্নওভার সিস্টম</h2><span class="pill">UID required</span></div>
+          <form id="turnoverForm">
+            <div class="field"><label>কাস্টমার UID</label><input id="turnoverUid" required placeholder="ওয়েবসাইটের UID লিখুন"></div>
+            <div class="field"><label>কাস্টমারের জন্য মেসেজ</label><textarea id="turnoverMessage" rows="3" placeholder="যেমন: আপনার ৳২০০০ টার্নওভার বাকি রয়েছে। এটি পূরণ করে উত্তোলন করুন।"></textarea></div>
+            <div class="field"><label>কত টাকা টার্নওভার (৳)</label><input id="turnoverRequired" required type="number" min="0" step="0.01" placeholder="যেমন: 2000"></div>
+            <div class="field"><label>ইতোমধ্যে পূরণ হয়েছে (৳)</label><input id="turnoverCompleted" type="number" min="0" step="0.01" value="0" placeholder="যেমন: 500"></div>
+            <button class="btn green" type="submit">টার্নওভার সেট / আপডেট করুন</button>
+            <button class="btn secondary" type="button" id="turnoverLoadBtn" style="margin-top:8px">UID টার্নওভার দেখুন</button>
+            <div id="turnoverResult" class="notice" style="display:none;margin-top:12px"></div>
+          </form>
+        </div>
+        <div class="card"><div class="card-head"><h2>টার্নওভার কীভাবে কাজ করবে</h2></div><p class="muted">১. কাস্টমারের UID দিন।<br><br>২. গ্রাহককে দেখানোর মেসেজ লিখুন।<br><br>৩. মোট টার্নওভার টার্গেট দিন এবং প্রয়োজনে পূরণ হওয়া পরিমাণ আপডেট করুন।<br><br>৪. টার্গেট পূরণ না হওয়া পর্যন্ত ওয়েবসাইটের উত্তোলন ফর্মে টার্নওভার বার্তা দেখাবে এবং উত্তোলন আটকে থাকবে।</p></div>
+      </div>
+    </section>
+
+    <section id="page-account-tools" class="page">
+      <div class="card">
+        <div class="card-head"><h2>UID অ্যাকাউন্ট খুঁজুন ও পাসওয়ার্ড রিসেট</h2></div>
+        <p class="muted">UID দিয়ে কাস্টমার খুঁজে অ্যাকাউন্টের তথ্য দেখুন। পাসওয়ার্ড দেখানো হবে না; নতুন পাসওয়ার্ড সেট করা যাবে।</p>
+        <div class="field"><label>কাস্টমার UID</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="accountToolsUid" placeholder="কাস্টমার UID লিখুন" style="flex:1;min-width:180px"><button class="btn" id="accountToolsSearch" type="button">UID খুঁজুন</button></div></div>
+        <div id="accountToolsResult" class="notice" style="display:none;white-space:normal"></div>
+        <div class="grid2" style="margin-top:16px">
+          <div class="field"><label>নতুন লগইন পাসওয়ার্ড</label><input id="resetLoginPassword" type="password" autocomplete="new-password" placeholder="নতুন লগইন পাসওয়ার্ড"></div>
+          <div class="field"><label>নতুন উত্তোলন/লেনদেন পাসওয়ার্ড</label><input id="resetTransactionPassword" type="password" autocomplete="new-password" placeholder="নতুন উত্তোলন পাসওয়ার্ড"></div>
+        </div>
+        <p class="muted">যে পাসওয়ার্ড বদলাতে চান শুধু সেই ঘরটি পূরণ করুন। কমপক্ষে ৬ অক্ষর ব্যবহার করুন।</p>
+        <button class="btn purple" id="saveAccountPasswordReset" type="button">নতুন পাসওয়ার্ড সেভ করুন</button>
+      </div>
+    </section>
+
+    <section id="page-user-control" class="page">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head"><h2>অ্যাকাউন্ট ব্লক / ব্যান / আনব্লক</h2><span class="pill">UID required</span></div>
+          <p class="muted">UID দিয়ে কাস্টমার খুঁজে অ্যাকাউন্টের বর্তমান অবস্থা দেখুন। ব্লক/ব্যান কার্যকর করতে কাস্টমার সাইটেও accountStatus যাচাই করতে হবে।</p>
+          <div class="field"><label>কাস্টমার UID</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="controlUid" placeholder="কাস্টমার UID লিখুন" style="flex:1;min-width:160px"><button class="btn" id="controlLookup" type="button">অ্যাকাউন্ট খুঁজুন</button></div></div>
+          <div id="controlResult" class="notice" style="display:none;white-space:normal"></div>
+          <div class="row-actions" style="margin-top:14px"><button class="btn red" id="blockAccountBtn" type="button">ব্লক করুন</button><button class="btn purple" id="banAccountBtn" type="button">ব্যান করুন</button><button class="btn green" id="unblockAccountBtn" type="button">আনব্লক করুন</button></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>কাস্টমারের হোম স্ক্রিনে মেসেজ</h2></div>
+          <p class="muted">এই মেসেজটি নির্দিষ্ট UID-এর জন্য সংরক্ষণ হবে। কাস্টমার সাইটকে users/UID/homeMessage পড়ে দেখাতে হবে।</p>
+          <div class="field"><label>মেসেজ লিখুন</label><textarea id="homeMessageInput" rows="4" placeholder="কাস্টমারের হোম স্ক্রিনে যে মেসেজ দেখাতে চান..."></textarea></div>
+          <div class="row-actions"><button class="btn green" id="sendHomeMessage" type="button">মেসেজ পাঠান / আপডেট</button><button class="btn secondary" id="clearHomeMessage" type="button">মেসেজ বন্ধ করুন</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-bonuses" class="page">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head"><h2>নতুন ডিপোজিট বোনাস তৈরি করুন</h2><span class="pill">Firebase Live</span></div>
+          <form id="bonusForm">
+            <div class="field"><label>বোনাসের নাম</label><input id="bonusName" required maxlength="60" placeholder="যেমন: প্রথম ডিপোজিট বোনাস"></div>
+            <div class="two">
+              <div class="field"><label>বোনাসের ধরন</label><select id="bonusType"><option value="fixed">নির্দিষ্ট টাকা (৳)</option><option value="percent">শতকরা (%)</option></select></div>
+              <div class="field"><label>বোনাসের পরিমাণ</label><input id="bonusValue" required type="number" min="0.01" step="0.01" placeholder="যেমন: 100 অথবা 20"></div>
+            </div>
+            <div class="two">
+              <div class="field"><label>ন্যূনতম ডিপোজিট (৳)</label><input id="bonusMinDeposit" type="number" min="0" step="0.01" value="0"></div>
+              <div class="field"><label>সর্বোচ্চ বোনাস (৳, ঐচ্ছিক)</label><input id="bonusMax" type="number" min="0" step="0.01" placeholder="সীমা না থাকলে খালি রাখুন"></div>
+            </div>
+            <div class="two">
+              <div class="field"><label>শুরুর তারিখ ও সময়</label><input id="bonusStart" type="datetime-local"></div>
+              <div class="field"><label>শেষের তারিখ ও সময়</label><input id="bonusEnd" type="datetime-local"></div>
+            </div>
+            <button class="btn green" type="submit">বোনাস লিস্টে যোগ করুন</button>
+          </form>
+          <div class="notice">শতকরা বোনাস হলে ডিপোজিটের পরিমাণের ওপর হিসাব হবে। মেয়াদ না দিলে বোনাসের সময়সীমা নির্দিষ্ট থাকবে না।</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>সাইটে প্রকাশিত বোনাস লিস্ট</h2><button class="btn secondary small" id="reloadBonuses" type="button">রিফ্রেশ</button></div>
+          <p class="muted">এখানে যোগ করা বোনাস settings/bonuses-এ সেভ হবে। কাস্টমার ডিপোজিট পেজে দেখাতে সাইটের কোডে এই Firebase path যুক্ত করতে হবে।</p>
+          <div id="bonusList"><div class="empty">বোনাস লোড হচ্ছে…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="muted" style="margin-top:24px">BETBAJI777 Admin • NX Security System</footer>
+  </main>
+</div>
+
+<div id="popupOverlay" class="popup-overlay hidden">
+  <div id="popupGlow" class="popup-glow">
+    <div class="popup-box">
+      <div id="popupIcon" class="popup-icon">✓</div>
+      <h3 id="popupTitle" class="popup-title">সফল হয়েছে!</h3>
+      <p id="popupMsg" class="popup-msg"></p>
+      <textarea id="popupInput" class="popup-input hidden" placeholder="এখানে লিখুন..."></textarea>
+      <div id="popupActions" class="popup-actions">
+        <button id="popupCancelBtn" class="popup-cancel-btn hidden" type="button">বাতিল</button>
+        <button id="popupCloseBtn" class="popup-btn" type="button">ঠিক আছে</button>
+      </div>
+      <div id="popupBar" class="popup-bar"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getDatabase, ref, get, update, onValue, runTransaction, push, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAMapTijD3Gr1KcIORixvp-_9Inui3q0ZE",
+  authDomain: "nxnxnx-84408.firebaseapp.com",
+  databaseURL: "https://nxnxnx-84408-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "nxnxnx-84408",
+  storageBucket: "nxnxnx-84408.firebasestorage.app",
+  messagingSenderId: "296067369453",
+  appId: "1:296067369453:web:69d2d5aa48d8f59c067fe4",
+  measurementId: "G-1EXSWRQ5J4"
+};
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const $ = id => document.getElementById(id);
+
+let usersData = {}, transactionsData = {}, rootDeposits = {}, rootWithdrawals = {}, allRequests = {}, settingsData = {};
+let unsubUsers = null, unsubTransactions = null, unsubRootDep = null, unsubRootWd = null, unsubSettings = null;
+let listenersStarted = false;
+let modalResolver = null;
+let modalMode = 'alert';
+
+function closePopupModal(resultValue){
+  clearTimeout(toast._t);
+  $('popupOverlay').classList.add('hidden');
+  $('popupInput').classList.add('hidden');
+  if(modalResolver){
+    const fn = modalResolver;
+    modalResolver = null;
+    fn(resultValue);
+  }
+}
+
+function toast(msg, bad=false) {
+  modalResolver = null;
+  modalMode = 'alert';
+  const overlay = $('popupOverlay');
+  const glow = $('popupGlow');
+  const icon = $('popupIcon');
+  const title = $('popupTitle');
+  const msgEl = $('popupMsg');
+  const inp = $('popupInput');
+  const bar = $('popupBar');
+  const cancelBtn = $('popupCancelBtn');
+  const closeBtn = $('popupCloseBtn');
+
+  glow.classList.remove('error', 'confirm');
+  if(bad) glow.classList.add('error');
+
+  icon.textContent = bad ? '✕' : '✓';
+  title.textContent = bad ? 'সতর্কতা / ত্রুটি' : 'সফলভাবে সম্পন্ন!';
+  msgEl.textContent = msg;
+  inp.classList.add('hidden');
+
+  cancelBtn.classList.add('hidden');
+  closeBtn.textContent = 'ঠিক আছে';
+  bar.classList.remove('hidden');
+
+  bar.style.animation = 'none';
+  void bar.offsetHeight;
+  bar.style.animation = 'barShrink 2.5s linear forwards';
+
+  overlay.classList.remove('hidden');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => {
+    overlay.classList.add('hidden');
+  }, 2500);
+}
+
+function showConfirm(msg, titleText='নিশ্চিত করুন') {
+  return new Promise(resolve => {
+    clearTimeout(toast._t);
+    modalResolver = resolve;
+    modalMode = 'confirm';
+
+    const overlay = $('popupOverlay');
+    const glow = $('popupGlow');
+    const icon = $('popupIcon');
+    const title = $('popupTitle');
+    const msgEl = $('popupMsg');
+    const inp = $('popupInput');
+    const bar = $('popupBar');
+    const cancelBtn = $('popupCancelBtn');
+    const closeBtn = $('popupCloseBtn');
+
+    glow.classList.remove('error');
+    glow.classList.add('confirm');
+
+    icon.textContent = '?';
+    title.textContent = titleText;
+    msgEl.textContent = msg;
+    inp.classList.add('hidden');
+
+    bar.classList.add('hidden');
+    cancelBtn.classList.remove('hidden');
+    cancelBtn.textContent = 'বাতিল';
+    closeBtn.textContent = 'নিশ্চিত করুন';
+
+    overlay.classList.remove('hidden');
+  });
+}
+
+function showInputModal(msg, titleText='কারণ লিখুন', defaultValue='', placeholderText='এখানে লিখুন...', isDanger=true) {
+  return new Promise(resolve => {
+    clearTimeout(toast._t);
+    modalResolver = resolve;
+    modalMode = 'prompt';
+
+    const overlay = $('popupOverlay');
+    const glow = $('popupGlow');
+    const icon = $('popupIcon');
+    const title = $('popupTitle');
+    const msgEl = $('popupMsg');
+    const inp = $('popupInput');
+    const bar = $('popupBar');
+    const cancelBtn = $('popupCancelBtn');
+    const closeBtn = $('popupCloseBtn');
+
+    glow.classList.remove('error', 'confirm');
+    glow.classList.add(isDanger ? 'error' : 'confirm');
+
+    icon.textContent = isDanger ? '!' : '✎';
+    title.textContent = titleText;
+    msgEl.textContent = msg;
+
+    inp.classList.remove('hidden');
+    inp.placeholder = placeholderText;
+    inp.value = defaultValue;
+
+    bar.classList.add('hidden');
+    cancelBtn.classList.remove('hidden');
+    cancelBtn.textContent = 'বাতিল';
+    closeBtn.textContent = isDanger ? 'ক্যানসেল ও মেসেজ পাঠান' : 'সাবমিট করুন';
+
+    overlay.classList.remove('hidden');
+    setTimeout(() => inp.focus(), 50);
+  });
+}
+
+$('popupCloseBtn').addEventListener('click', () => {
+  if(modalMode === 'prompt') closePopupModal($('popupInput').value);
+  else if(modalMode === 'confirm') closePopupModal(true);
+  else closePopupModal(null);
+});
+
+$('popupCancelBtn').addEventListener('click', () => {
+  closePopupModal(modalMode === 'confirm' ? false : null);
+});
+
+$('popupOverlay').addEventListener('click', e => {
+  if(e.target === $('popupOverlay')){
+    closePopupModal(modalMode === 'confirm' ? false : null);
+  }
+});
+
+function money(n){ return '৳'+(Number(n)||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function safe(v){ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function niceStatus(s){ const x=String(s||'pending').toLowerCase(); return ({pending:'পেন্ডিং',processing:'প্রসেসিং',approved:'সাকসেসফুল',success:'সাকসেসফুল',rejected:'ক্যানসেল / রিজেক্ট',failed:'ক্যানসেল / রিজেক্ট'})[x]||x; }
+function statusClass(s){ return ['approved','success','rejected','failed','processing'].includes(String(s||'').toLowerCase())?String(s).toLowerCase():'pending'; }
+function timeLabel(v){ if(!v)return '—'; const d=new Date(v); return Number.isNaN(d.getTime())?String(v):d.toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'}); }
+function getUserName(uid,u){return u?.name||u?.username||u?.phone||u?.email||uid;}
+function normalizeNumbers(input, type){return String(input||'').split(/[,;\\n\\r]+/).map(s=>s.trim()).filter(Boolean).map(number=>({number,type}));}
+
+function pickFirstNonEmpty(obj, keys){
+  if(!obj || typeof obj !== 'object') return '';
+  for(const k of keys){
+    const val = obj[k];
+    if(val !== undefined && val !== null && typeof val !== 'object' && String(val).trim() !== '' && String(val).trim() !== '—'){
+      return String(val).trim();
+    }
+  }
+  return '';
+}
+
+function deepFindByKeys(obj, keys, depth=0){
+  if(!obj || typeof obj !== 'object' || depth > 3) return '';
+  const direct = pickFirstNonEmpty(obj, keys);
+  if(direct) return direct;
+  for(const v of Object.values(obj)){
+    if(v && typeof v === 'object' && !Array.isArray(v)){
+      const found = deepFindByKeys(v, keys, depth + 1);
+      if(found) return found;
+    }
+  }
+  return '';
+}
+
+function detectMethodAndType(x){
+  const raw = [
+    x?.methodLabel, x?.gatewayLabel, x?.gateway, x?.method,
+    x?.paymentMethod, x?.channel, x?.provider, x?.walletType, x?.typeMode, x?.numberType
+  ].filter(Boolean).join(' ').toLowerCase();
+
+  const isNagad = raw.includes('nagad') || raw.includes('নগদ');
+  const methodKey = isNagad ? 'nagad' : 'bkash';
+  const methodBn = isNagad ? 'নগদ' : 'বিকাশ';
+
+  const isAgent = raw.includes('agent') || raw.includes('এজেন্ট');
+  const typeKey = isAgent ? 'agent' : 'personal';
+  const typeBn = isAgent ? 'এজেন্ট' : 'পার্সোনাল';
+
+  return { methodKey, methodBn, typeKey, typeBn };
+}
+
+function getPaymentMethodDisplay(x){
+  const explicit = pickFirstNonEmpty(x, ['methodLabel','gatewayLabel']);
+  if(explicit) return explicit;
+  const { methodBn, typeBn } = detectMethodAndType(x);
+  return `${methodBn} ${typeBn}`;
+}
+
+function getSettingsNumbersByMethodAndType(methodKey, typeKey){
+  const s = settingsData?.[methodKey] || {};
+  const list = Array.isArray(s.numbers) ? s.numbers : (s.number ? [{number: s.number, type: s.type || 'personal'}] : []);
+  const matched = list.filter(n => {
+    if(!n || typeof n !== 'object') return false;
+    const t = String(n.type || n.numberType || n.accountType || '').toLowerCase();
+    return typeKey === 'agent' ? t.includes('agent') : t.includes('personal');
+  }).map(n => n.number || n.phone || '').filter(Boolean);
+
+  if(matched.length) return matched.join(', ');
+  if(s.number) return String(s.number).trim();
+  const anyNums = list.map(n => (typeof n === 'object' ? (n.number || n.phone || '') : String(n || ''))).filter(Boolean);
+  return anyNums.join(', ');
+}
+
+function getDepositGatewayNumber(x){
+  const directReceiver = deepFindByKeys(x, [
+    'toNumber','receiverNumber','gatewayNumber','adminNumber','merchantNumber','payTo','depositNumber'
+  ]);
+  if(directReceiver) return directReceiver;
+
+  const { methodKey, typeKey } = detectMethodAndType(x);
+  const fromSettings = getSettingsNumbersByMethodAndType(methodKey, typeKey);
+  if(fromSettings) return fromSettings;
+
+  return deepFindByKeys(x, ['agentNumber','walletNumber','accountNumber','number','phone','bkashNumber','nagadNumber']) || '—';
+}
+
+function getWithdrawWallet(x){
+  return deepFindByKeys(x, [
+    'wallet','walletNumber','accountNumber','receiverNumber','toNumber',
+    'number','phone','phoneNumber','mobile','bkashNumber','nagadNumber','recipient'
+  ]) || '—';
+}
+
+function getTrxCode(x){
+  return pickFirstNonEmpty(x, ['trxid','trxId','trx_id','charge_trx_id','transactionId','transaction_id','txId','tx_id','refId','reference']) || '—';
+}
+
+function getOrderCode(x){
+  return pickFirstNonEmpty(x, ['orderId','order_id','id']) || '—';
+}
+
+function getCancelReason(x){
+  return pickFirstNonEmpty(x, ['admin_message','cancelReason','rejectReason','reason','message','note']) || '';
+}
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  $('pageTitle').textContent=({dashboard:'ড্যাশবোর্ড',requests:'ডিপোজিট / উইথড্র রিকোয়েস্ট',payments:'বিকাশ / নগদ নম্বর সেটিংস',balance:'ব্যালেন্স কন্ট্রোল',turnover:'UID টার্নওভার','account-tools':'UID অ্যাকাউন্ট / পাসওয়ার্ড রিসেট','user-control':'অ্যাকাউন্ট ব্লক / মেসেজ',bonuses:'বোনাস ম্যানেজমেন্ট'})[name]||name;
+  if(name==='requests') renderRequests();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
+
+let renderQueued = false;
+function scheduleRenderAll(){
+  if(renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(()=>{
+    renderQueued = false;
+    renderAll();
+  });
+}
+
+function stopListeners(){
+  if(typeof unsubUsers === 'function') unsubUsers();
+  if(typeof unsubTransactions === 'function') unsubTransactions();
+  if(typeof unsubRootDep === 'function') unsubRootDep();
+  if(typeof unsubRootWd === 'function') unsubRootWd();
+  if(typeof unsubSettings === 'function') unsubSettings();
+  unsubUsers = unsubTransactions = unsubRootDep = unsubRootWd = unsubSettings = null;
+  listenersStarted = false;
+  usersData = {}; transactionsData = {}; rootDeposits = {}; rootWithdrawals = {}; allRequests = {}; settingsData = {};
+}
+
+function startListeners(){
+  if(listenersStarted) return;
+  listenersStarted = true;
+  $('connectionText').textContent='লাইভ সংযুক্ত';
+  unsubUsers=onValue(ref(db,'users'),snap=>{usersData=snap.exists()?snap.val():{}; scheduleRenderAll();},err=>{ $('connectionText').textContent='সংযোগ সমস্যা';toast('ইউজার ডেটা পড়া যায়নি: '+err.message,true);});
+  unsubTransactions=onValue(ref(db,'transactions'),snap=>{transactionsData=snap.exists()?snap.val():{};scheduleRenderAll();},err=>toast('লেনদেন ডেটা পড়া যায়নি: '+err.message,true));
+  unsubRootDep=onValue(ref(db,'deposits'),snap=>{rootDeposits=snap.exists()?snap.val():{};scheduleRenderAll();},()=>{});
+  unsubRootWd=onValue(ref(db,'withdrawals'),snap=>{rootWithdrawals=snap.exists()?snap.val():{};scheduleRenderAll();},()=>{});
+  unsubSettings=onValue(ref(db,'settings'),snap=>{settingsData=snap.exists()?snap.val():{};fillPaymentFields();renderBonusList();scheduleRenderAll();},err=>toast('সেটিংস পড়া যায়নি: '+err.message,true));
+}
+
+function setLoginError(msg){
+  const el = $('loginError');
+  if(!msg){ el.classList.add('hidden'); el.textContent=''; return; }
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+$('adminLoginForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  setLoginError('');
+  const email = $('adminEmail').value.trim();
+  const pass = $('adminPassword').value;
+  if(!email || !pass){ setLoginError('ইমেইল ও পাসওয়ার্ড লিখুন'); return; }
+  const btn = $('adminLoginBtn');
+  btn.disabled = true;
+  btn.textContent = 'লগইন হচ্ছে…';
+  try{
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    const adminSnap = await get(ref(db, `admins/${cred.user.uid}`));
+    const adminVal = adminSnap.exists() ? adminSnap.val() : null;
+    if(!adminVal || adminVal.enabled !== true || adminVal.role !== 'admin'){
+      await signOut(auth);
+      setLoginError('এই অ্যাকাউন্টটি অনুমোদিত অ্যাডমিন নয় (admins/' + cred.user.uid + ' যাচাই করুন)।');
+    }
+  }catch(err){
+    setLoginError('লগইন ব্যর্থ: ' + (err.message || 'ভুল তথ্য'));
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'লগইন করুন';
+  }
+});
+
+$('logoutBtn')?.addEventListener('click', async () => {
+  try{
+    await signOut(auth);
+    toast('লগআউট সম্পন্ন হয়েছে');
+  }catch(err){
+    toast('লগআউট সমস্যা: ' + err.message, true);
+  }
+});
+
+onAuthStateChanged(auth, async user => {
+  if(!user){
+    stopListeners();
+    $('app').classList.add('hidden');
+    $('loginScreen').classList.remove('hidden');
+    return;
+  }
+  try{
+    const adminSnap = await get(ref(db, `admins/${user.uid}`));
+    const adminVal = adminSnap.exists() ? adminSnap.val() : null;
+    if(!adminVal || adminVal.enabled !== true || adminVal.role !== 'admin'){
+      await signOut(auth);
+      setLoginError('এই অ্যাকাউন্টটি অনুমোদিত অ্যাডমিন নয়।');
+      $('app').classList.add('hidden');
+      $('loginScreen').classList.remove('hidden');
+      return;
+    }
+    setLoginError('');
+    $('loginScreen').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    startListeners();
+  }catch(err){
+    setLoginError('অ্যাডমিন যাচাই সমস্যা: ' + err.message);
+  }
+});
+
+function pushEntry(out, seenKeys, item, defaultType, defaultUid, dbPath){
+  if(!item || typeof item !== 'object') return;
+  const uid = pickFirstNonEmpty(item, ['uid','userId','user_id']) || defaultUid || 'unknown';
+  const id = pickFirstNonEmpty(item, ['id','orderId','order_id']) || String(Math.random()).slice(2);
+  const key = `${defaultType}:${uid}:${id}:${dbPath}`;
+  if(seenKeys.has(key)) return;
+  seenKeys.add(key);
+  const tsRaw = item.created_at || item.createdAt || item.timestamp || item.date || 0;
+  out.push({
+    ...item,
+    uid,
+    type: defaultType,
+    id,
+    dbPath,
+    user: usersData?.[uid] || {},
+    _ts: new Date(tsRaw).getTime() || 0
+  });
+}
+
+function collectRequests(){
+  const out = [];
+  const seenKeys = new Set();
+
+  for(const [uid, groups] of Object.entries(transactionsData || {})){
+    if(!groups || typeof groups !== 'object') continue;
+    for(const subKey of ['deposits','deposit']){
+      const list = groups[subKey];
+      if(list && typeof list === 'object'){
+        for(const [id, item] of Object.entries(list)){
+          pushEntry(out, seenKeys, {...item, id: item?.id || id}, 'deposit', uid, `transactions/${uid}/${subKey}/${id}`);
+        }
+      }
+    }
+    for(const subKey of ['withdrawals','withdraw','withdrawal']){
+      const list = groups[subKey];
+      if(list && typeof list === 'object'){
+        for(const [id, item] of Object.entries(list)){
+          pushEntry(out, seenKeys, {...item, id: item?.id || id}, 'withdrawal', uid, `transactions/${uid}/${subKey}/${id}`);
+        }
+      }
+    }
+  }
+
+  for(const [k1, v1] of Object.entries(rootDeposits || {})){
+    if(!v1 || typeof v1 !== 'object') continue;
+    if(v1.amount !== undefined || v1.trxid !== undefined || v1.trxId !== undefined || v1.status !== undefined){
+      pushEntry(out, seenKeys, {...v1, id: v1.id || k1}, 'deposit', v1.uid || '', `deposits/${k1}`);
+    } else {
+      for(const [k2, v2] of Object.entries(v1)){
+        pushEntry(out, seenKeys, {...v2, id: v2?.id || k2}, 'deposit', k1, `deposits/${k1}/${k2}`);
+      }
+    }
+  }
+
+  for(const [k1, v1] of Object.entries(rootWithdrawals || {})){
+    if(!v1 || typeof v1 !== 'object') continue;
+    if(v1.amount !== undefined || v1.wallet !== undefined || v1.accountNumber !== undefined || v1.status !== undefined){
+      pushEntry(out, seenKeys, {...v1, id: v1.id || k1}, 'withdrawal', v1.uid || '', `withdrawals/${k1}`);
+    } else {
+      for(const [k2, v2] of Object.entries(v1)){
+        pushEntry(out, seenKeys, {...v2, id: v2?.id || k2}, 'withdrawal', k1, `withdrawals/${k1}/${k2}`);
+      }
+    }
+  }
+
+  out.sort((a,b) => b._ts - a._ts);
+  return out;
+}
+
+function renderAll(){
+  allRequests=collectRequests();
+  let pendingDep=0, pendingWd=0, totalBal=0;
+  for(const x of allRequests){
+    const st = String(x.status||'pending').toLowerCase();
+    if(st==='pending' || st==='processing'){
+      if(x.type==='deposit') pendingDep++;
+      else if(x.type==='withdrawal') pendingWd++;
+    }
+  }
+  for(const u of Object.values(usersData||{})){
+    totalBal += (Number(u?.balance)||0);
+  }
+  $('statUsers').textContent=Object.keys(usersData||{}).length.toLocaleString('en-BD');
+  $('statDeposits').textContent=pendingDep.toLocaleString('en-BD');
+  $('statWithdrawals').textContent=pendingWd.toLocaleString('en-BD');
+  $('statBalance').textContent=money(totalBal);
+  renderRecent('deposit','recentDeposits');
+  renderRecent('withdrawal','recentWithdrawals');
+  if($('page-requests')?.classList.contains('active')) renderRequests();
+}
+
+function renderRecent(type,target){
+  const items=allRequests.filter(x=>x.type===type).slice(0,5);
+  $(target).innerHTML=items.length?`<table><thead><tr><th>কাস্টমার / নম্বর</th><th>পরিমাণ</th><th>স্ট্যাটাস</th></tr></thead><tbody>${items.map(x=>{
+    const num = type==='deposit' ? getDepositGatewayNumber(x) : getWithdrawWallet(x);
+    return `<tr><td>${safe(getUserName(x.uid,x.user))}<br><small class="muted">${safe(x.uid)} • ${safe(num)}</small></td><td class="amount">${money(x.amount)}</td><td><span class="status ${statusClass(x.status)}">${niceStatus(x.status)}</span></td></tr>`;
+  }).join('')}</tbody></table>`:'<div class="empty">এখনো কোনো রিকোয়েস্ট নেই</div>';
+}
+
+function renderRequests(){
+  if(!$('allRequests'))return;
+  const type=$('requestType').value,status=$('requestStatus').value,search=$('requestSearch').value.trim().toLowerCase();
+  const filtered=allRequests.filter(x=>{
+    if(type!=='all' && x.type!==type) return false;
+    if(status!=='all' && String(x.status||'pending').toLowerCase()!==status) return false;
+    if(search){
+      return [
+        x.uid,
+        getTrxCode(x),
+        getOrderCode(x),
+        getDepositGatewayNumber(x),
+        getWithdrawWallet(x),
+        getPaymentMethodDisplay(x),
+        getUserName(x.uid,x.user)
+      ].some(v=>String(v||'').toLowerCase().includes(search));
+    }
+    return true;
+  });
+
+  const items = search ? filtered : filtered.slice(0, 50);
+  $('requestCount').textContent = filtered.length + (filtered.length > items.length ? ` (প্রথম ${items.length}টি)` : ' রিকোয়েস্ট');
+  if(!items.length){$('allRequests').innerHTML='<div class="empty">এই ফিল্টারে কোনো রিকোয়েস্ট পাওয়া যায়নি</div>';return;}
+
+  $('allRequests').innerHTML=`<div class="request-cards">${items.map(x=>{
+    const st=String(x.status||'pending').toLowerCase();
+    const isFinal = ['approved','success','rejected','failed'].includes(st);
+    const label=x.type==='deposit'?'ডিপোজিট রিকোয়েস্ট':'উইথড্র রিকোয়েস্ট';
+    const pm=safe(getPaymentMethodDisplay(x));
+    const depNum=safe(getDepositGatewayNumber(x));
+    const wdNum=safe(getWithdrawWallet(x));
+    const trxId=safe(getTrxCode(x));
+    const orderId=safe(getOrderCode(x));
+    const dt=timeLabel(x.created_at||x.createdAt||x.timestamp||x.date);
+    const cancelMsg=getCancelReason(x);
+
+    const info = x.type==='deposit'
+      ? `পেমেন্ট মেথড: <b>${pm}</b><br>যে নাম্বারে পেমেন্ট করেছে: <b>${depNum}</b><br>ট্রানজেকশন আইডি: <b>${trxId}</b><br>অর্ডার আইডি: <b>${orderId}</b>`
+      : `পেমেন্ট মেথড: <b>${pm}</b><br>ওয়ালেট নম্বর: <b>${wdNum}</b><br>ট্রানজেকশন আইডি: <b>${trxId}</b><br>অর্ডার আইডি: <b>${orderId}</b>`;
+
+    const actionButtons = !isFinal
+      ? `${st!=='processing'?`<button class="btn secondary small" data-action="processing" data-path="${safe(x.dbPath)}" data-type="${x.type}" data-uid="${safe(x.uid)}" data-id="${safe(x.id)}">প্রসেসিং</button>`:''}
+         <button class="btn green small" data-action="approve" data-path="${safe(x.dbPath)}" data-type="${x.type}" data-uid="${safe(x.uid)}" data-id="${safe(x.id)}">সাকসেসফুল</button>
+         <button class="btn red small" data-action="reject" data-path="${safe(x.dbPath)}" data-type="${x.type}" data-uid="${safe(x.uid)}" data-id="${safe(x.id)}">ক্যানসেল / রিজেক্ট</button>`
+      : `<button class="btn secondary small" data-action="reopen" data-path="${safe(x.dbPath)}" data-type="${x.type}" data-uid="${safe(x.uid)}" data-id="${safe(x.id)}">আবার পেন্ডিং করুন</button>`;
+
+    return `<article class="request-card">
+      <div class="request-card-top"><b>${label}</b><span class="status ${statusClass(st)}">${niceStatus(st)}</span></div>
+      <div class="request-card-amount">${money(x.amount)}${x.bonusAmount?` <small>+ বোনাস ${money(x.bonusAmount)}</small>`:''}</div>
+      <div class="request-card-grid">
+        <div><small>কাস্টমার / UID</small><b>${safe(getUserName(x.uid,x.user))}</b><code>${safe(x.uid)}</code></div>
+        <div><small>তারিখ ও টাইম</small><b>${safe(dt)}</b></div>
+      </div>
+      <div class="request-card-info">${info}</div>
+      ${cancelMsg?`<div class="request-admin-message"><b>ক্যানসেল / রিজেক্টের কারণ:</b> ${safe(cancelMsg)}</div>`:''}
+      <div class="request-actions">${actionButtons}</div>
+    </article>`;
+  }).join('')}</div>`;
+}
+
+$('requestType').addEventListener('change',renderRequests);$('requestStatus').addEventListener('change',renderRequests);$('requestSearch').addEventListener('input',renderRequests);
+$('refreshRequestsBtn')?.addEventListener('click',async()=>{
+  try{
+    const [ts, us, ds, ws, ss] = await Promise.all([
+      get(ref(db,'transactions')),
+      get(ref(db,'users')),
+      get(ref(db,'deposits')),
+      get(ref(db,'withdrawals')),
+      get(ref(db,'settings'))
+    ]);
+    transactionsData = ts.exists() ? ts.val() : {};
+    usersData = us.exists() ? us.val() : {};
+    rootDeposits = ds.exists() ? ds.val() : {};
+    rootWithdrawals = ws.exists() ? ws.val() : {};
+    settingsData = ss.exists() ? ss.val() : {};
+    fillPaymentFields();
+    renderAll();
+    toast('রিকোয়েস্ট রিফ্রেশ হয়েছে');
+  }catch(err){
+    toast('রিকোয়েস্ট লোড হয়নি: '+err.message,true);
+  }
+});
+
+$('allRequests').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-action]');if(!b)return;
+  const {action,type,uid,id,path}=b.dataset; if(!uid||!id||!['approve','reject','processing','reopen'].includes(action))return;
+  const targetPath = path || `transactions/${uid}/${type==='deposit'?'deposits':'withdrawals'}/${id}`;
+
+  if(action==='processing'||action==='reopen'){
+    const next=action==='processing'?'processing':'pending';
+    const ok = await showConfirm(`রিকোয়েস্টের স্ট্যাটাস ${next==='processing'?'প্রসেসিং':'পেন্ডিং'} করবেন?`, 'স্ট্যাটাস পরিবর্তন');
+    if(!ok)return;
+    b.disabled=true;try{await update(ref(db,targetPath),{status:next,admin_processing_at:next==='processing'?new Date().toISOString():null,admin_action_at:new Date().toISOString()});toast('স্ট্যাটাস আপডেট হয়েছে');}
+    catch(err){toast('স্ট্যাটাস আপডেট হয়নি: '+err.message,true);b.disabled=false;}return;
+  }
+
+  let reason='', payoutTrx='';
+  if(action==='reject'){
+    const inputReason = await showInputModal(
+      `কী কারণে ${type==='deposit'?'ডিপোজিট':'উইথড্র'} রিকোয়েস্টটি ক্যানসেল/রিজেক্ট করছেন তা লিখুন। এই মেসেজটি এখানে ও ইউজারকে শো করবে।`,
+      `${type==='deposit'?'ডিপোজিট':'উইথড্র'} ক্যানসেল / রিজেক্ট মেসেজ`,
+      '',
+      'কী জন্য রিজেক্ট বা ক্যানসেল করা হয়েছে তা লিখুন...',
+      true
+    );
+    if(inputReason === null) return;
+    reason = inputReason.trim();
+    if(!reason){ toast('ক্যানসেল বা রিজেক্ট করার মেসেজ অবশ্যই লিখুন', true); return; }
+  } else if(action==='approve'){
+    const ok = await showConfirm(`${type==='deposit'?'ডিপোজিট সাকসেসফুল করে ব্যালেন্স যোগ':'উইথড্র সাকসেসফুল'} করবেন?`, 'সাকসেসফুল নিশ্চিতকরণ');
+    if(!ok) return;
+    if(type==='withdrawal'){
+      const trxVal = await showInputModal(
+        'উত্তোলন সাকসেসফুল করার Transaction ID লিখুন (না থাকলে ফাঁকা রেখে সাবমিট করতে পারেন)।',
+        'উত্তোলন Transaction ID',
+        '',
+        'Transaction ID (ঐচ্ছিক)',
+        false
+      );
+      if(trxVal === null) return;
+      payoutTrx = trxVal.trim();
+    }
+  }
+
+  b.disabled=true;
+  try{
+    await decideRequest(type,targetPath,uid,id,action,reason,payoutTrx);
+    toast(action==='reject' ? 'মেসেজসহ রিকোয়েস্ট ক্যানসেল/রিজেক্ট করা হয়েছে' : 'রিকোয়েস্ট সাকসেসফুল হয়েছে');
+  }
+  catch(err){
+    toast('কাজটি সম্পন্ন হয়নি: '+err.message,true);
+    b.disabled=false;
+  }
+});
+
+async function decideRequest(type,targetPath,uid,id,action,reason='',payoutTrx=''){
+  const txRef=ref(db,targetPath);
+  const claim=await runTransaction(txRef,current=>{
+    if(!current||['approved','success','rejected','failed'].includes(String(current.status||'').toLowerCase()))return;
+    return {...current,status:'processing',admin_processing_at:new Date().toISOString()};
+  });
+  if(!claim.committed)throw new Error('রিকোয়েস্ট ইতিমধ্যে সম্পন্ন বা ক্যানসেল করা হয়েছে; রিফ্রেশ করুন');
+  const item=claim.snapshot.val();
+  let balanceChanged=false;
+  try{
+    if(action==='approve'&&type==='deposit'){
+      const credit=Number(item.amount)||0;
+      if(credit>0){await changeBalance(uid,credit,'Deposit approved: '+id);balanceChanged=true;}
+    } else if(action==='reject'&&type==='withdrawal'){
+      const refund=Number(item.amount)||0;
+      if(refund>0){await changeBalance(uid,refund,'Withdrawal rejected/refund: '+id);balanceChanged=true;}
+    }
+    await update(txRef,{
+      status:action==='approve'?'approved':'rejected',
+      admin_action:action,
+      admin_message:action==='reject'?reason:'',
+      cancelReason:action==='reject'?reason:'',
+      rejectReason:action==='reject'?reason:'',
+      ...(type==='deposit'&&action==='approve'?{bonusAmount:0,bonusApplied:false,bonusPercent:0}:{}),
+      ...(type==='withdrawal'&&action==='approve'?(payoutTrx?{trxid:payoutTrx,trxId:payoutTrx,charge_trx_id:payoutTrx}:{}):{}),
+      admin_action_at:new Date().toISOString()
+    });
+    try{await push(ref(db,'admin_logs'),{action:`${type}_${action}`,uid,requestId:id,amount:Number(item.amount)||0,reason:action==='reject'?reason:'',at:new Date().toISOString()});}catch(logError){}
+  }catch(err){
+    if(!balanceChanged){try{await update(txRef,{status:'pending',admin_processing_at:null});}catch(e){}}
+    else {throw new Error('ব্যালেন্স পরিবর্তন হয়েছে কিন্তু রিকোয়েস্ট স্ট্যাটাস সেভে সমস্যা হয়েছে।');}
+    throw err;
+  }
+}
+
+async function changeBalance(uid,delta,note){
+  const balanceRef=ref(db,`users/${uid}/balance`);
+  const result=await runTransaction(balanceRef,current=>{
+    const n=Number(current)||0, next=n+Number(delta);
+    if(!Number.isFinite(next)||next<0)return;
+    return Math.round(next*100)/100;
+  });
+  if(!result.committed)throw new Error('ব্যালেন্স আপডেট করা যায়নি / ব্যালেন্স অপর্যাপ্ত');
+  try{await push(ref(db,'admin_logs'),{action:'balance_change',uid,delta:Number(delta),balance:Number(result.snapshot.val())||0,note,at:new Date().toISOString()});}catch(logError){}
+}
+
+function fillPaymentFields(){
+  for(const method of ['bkash','nagad']){
+    const s=settingsData?.[method]||{};
+    const nums=Array.isArray(s.numbers)?s.numbers:(s.number?[{number:s.number,type:s.type||'personal'}]:[]);
+    const personal=nums.filter(x=>typeof x==='object'&&String(x.type||x.numberType||x.accountType||'').toLowerCase().includes('personal')).map(x=>x.number||x.phone||'');
+    const agent=nums.filter(x=>typeof x==='object'&&String(x.type||x.numberType||x.accountType||'').toLowerCase().includes('agent')).map(x=>x.number||x.phone||'');
+    $(method+'Personal').value=personal.join(', ');
+    $(method+'Agent').value=agent.join(', ');
+  }
+}
+
+async function loadPaymentSettings(){
+  const snap=await get(ref(db,'settings'));settingsData=snap.exists()?snap.val():{};fillPaymentFields();
+}
+$('reloadPayments')?.addEventListener('click',async()=>{try{await loadPaymentSettings();toast('পেমেন্ট সেটিংস রিলোড হয়েছে');}catch(e){toast('সেটিংস লোড হয়নি: '+e.message,true);}});
+
+$('savePayments')?.addEventListener('click',async()=>{
+  const bkash={...(settingsData.bkash||{}),numbers:[...normalizeNumbers($('bkashPersonal').value,'personal'),...normalizeNumbers($('bkashAgent').value,'agent')]};
+  const nagad={...(settingsData.nagad||{}),numbers:[...normalizeNumbers($('nagadPersonal').value,'personal'),...normalizeNumbers($('nagadAgent').value,'agent')]};
+  if(!bkash.numbers.length||!nagad.numbers.length){
+    const ok = await showConfirm('কোনো পেমেন্ট টাইপের নম্বর খালি আছে। তবুও সেভ করবেন?', 'সেটিংস সতর্কতা');
+    if(!ok)return;
+  }
+  try{await update(ref(db,'settings'),{bkash,nagad});toast('বিকাশ ও নগদ নম্বর সেভ হয়েছে');}
+  catch(e){toast('সেভ হয়নি: '+e.message,true);}
+});
+
+$('lookupBalanceBtn')?.addEventListener('click',async()=>{
+  const uid=$('balanceUid').value.trim(), box=$('balanceLookupResult');
+  if(!uid){toast('আগে কাস্টমার UID লিখুন',true);return;}
+  box.style.display='block';box.textContent='ব্যালেন্স খোঁজা হচ্ছে…';
+  try{
+    const snap=await get(ref(db,`users/${uid}`));
+    if(!snap.exists()){box.textContent='এই UID-এর কোনো অ্যাকাউন্ট পাওয়া যায়নি।';toast('UID পাওয়া যায়নি',true);return;}
+    const u=snap.val()||{}, bal=Number(u.balance)||0;
+    box.innerHTML=`<b>অ্যাকাউন্ট পাওয়া গেছে</b><br>নাম: ${safe(getUserName(uid,u))}<br>UID: <code>${safe(uid)}</code><br><span style="font-size:20px;font-weight:900;color:#20c997">বর্তমান ব্যালেন্স: ${money(bal)}</span>`;
+  }catch(err){box.textContent='ব্যালেন্স দেখা যায়নি: '+err.message;toast('ব্যালেন্স পড়া যায়নি',true);}
+});
+
+$('balanceForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();const uid=$('balanceUid').value.trim(),amt=Number($('balanceAmount').value),action=$('balanceAction').value,note=$('balanceNote').value.trim();
+  if(!uid||!Number.isFinite(amt)||amt<=0){toast('UID ও সঠিক পরিমাণ দিন',true);return;}
+  let accountSnap;try{accountSnap=await get(ref(db,`users/${uid}`));}catch(readErr){toast('UID যাচাই করা যায়নি: '+readErr.message,true);return;}
+  if(!accountSnap.exists()){toast('এই UID পাওয়া যায়নি',true);return;}
+  const ok = await showConfirm(`${uid} এর ব্যালেন্স ${action==='add'?'যোগ':'কমিয়ে'} ${money(amt)} করবেন?`, 'ব্যালেন্স আপডেট নিশ্চিতকরণ');
+  if(!ok)return;
+  try{const delta=action==='add'?amt:-amt;await changeBalance(uid,delta,note||'Manual admin adjustment');toast('ব্যালেন্স সফলভাবে আপডেট হয়েছে');const fresh=await get(ref(db,`users/${uid}`));const box=$('balanceLookupResult');box.style.display='block';const u=fresh.val()||{};box.innerHTML=`<b>ব্যালেন্স আপডেট সফল</b><br>নাম: ${safe(getUserName(uid,u))}<br>UID: <code>${safe(uid)}</code><br><span style="font-size:20px;font-weight:900;color:#20c997">নতুন ব্যালেন্স: ${money(u.balance)}</span>`;$('balanceAmount').value='';$('balanceNote').value='';}
+  catch(err){toast('ব্যালেন্স আপডেট হয়নি: '+err.message,true);}
+});
+
+$('turnoverLoadBtn')?.addEventListener('click',async()=>{
+ const uid=$('turnoverUid').value.trim(); if(!uid){toast('কাস্টমার UID দিন',true);return;}
+ try{const snap=await get(ref(db,`users/${uid}`));if(!snap.exists()){toast('এই UID পাওয়া যায়নি',true);return;}
+ const u=snap.val()||{},t=u.turnover||{};$('turnoverRequired').value=Number(t.required??u.turnoverRequired??0);$('turnoverCompleted').value=Number(t.completed??u.turnoverCompleted??0);$('turnoverMessage').value=String(t.message??u.turnoverMessage??'');
+ $('turnoverResult').style.display='block';$('turnoverResult').innerHTML=`UID: <code>${safe(uid)}</code><br>টার্গেট: ${money($('turnoverRequired').value)}<br>পূরণ: ${money($('turnoverCompleted').value)}<br>বাকি: ${money(Math.max(0,Number($('turnoverRequired').value)-Number($('turnoverCompleted').value)))}`;
+ }catch(e){toast('টার্নওভার পড়া যায়নি: '+e.message,true);}
+});
+$('turnoverForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const uid=$('turnoverUid').value.trim(),required=Number($('turnoverRequired').value),completed=Number($('turnoverCompleted').value||0),message=$('turnoverMessage').value.trim();
+ if(!uid||!Number.isFinite(required)||required<0||!Number.isFinite(completed)||completed<0){toast('সঠিক UID ও টাকার পরিমাণ দিন',true);return;}
+ try{const account=await get(ref(db,`users/${uid}`));if(!account.exists()){toast('এই UID পাওয়া যায়নি',true);return;}
+ const data={required,completed,message,updatedAt:new Date().toISOString()};await update(ref(db,`users/${uid}`),{turnover:data,turnoverRequired:required,turnoverCompleted:completed,turnoverMessage:message});
+ $('turnoverResult').style.display='block';$('turnoverResult').innerHTML=`<b>টার্নওভার আপডেট সফল</b><br>UID: <code>${safe(uid)}</code><br>টার্গেট: ${money(required)}<br>পূরণ: ${money(completed)}<br>বাকি: ${money(Math.max(0,required-completed))}`;toast('UID টার্নওভার আপডেট হয়েছে');
+ }catch(err){toast('টার্নওভার আপডেট হয়নি: '+e.message,true);}
+});
+
+let accountToolsLoadedUser = null;
+$('accountToolsSearch')?.addEventListener('click', async()=>{
+ const uid=$('accountToolsUid').value.trim(), box=$('accountToolsResult');
+ if(!uid){toast('কাস্টমার UID দিন',true);return;}
+ box.style.display='block';box.textContent='অ্যাকাউন্ট খোঁজা হচ্ছে…';
+ try{
+   const snap=await get(ref(db,`users/${uid}`));
+   if(!snap.exists()){accountToolsLoadedUser=null;box.textContent='এই UID-এর অ্যাকাউন্ট পাওয়া যায়নি।';toast('UID পাওয়া যায়নি',true);return;}
+   const u=snap.val()||{};accountToolsLoadedUser=uid;
+   box.innerHTML=`<b>অ্যাকাউন্ট পাওয়া গেছে</b><br>UID: <b>${safe(uid)}</b><br>নাম: ${safe(getUserName(uid,u))}<br>মোবাইল: ${safe(u.phone||'—')}<br>ব্যালেন্স: ${money(u.balance||0)}`;
+   toast('কাস্টমার অ্যাকাউন্ট পাওয়া গেছে');
+ }catch(err){accountToolsLoadedUser=null;box.textContent='অ্যাকাউন্ট খোঁজা যায়নি: '+err.message;}
+});
+$('saveAccountPasswordReset')?.addEventListener('click',async()=>{
+ const uid=$('accountToolsUid').value.trim(), login=$('resetLoginPassword').value, txn=$('resetTransactionPassword').value;
+ if(!uid||accountToolsLoadedUser!==uid){toast('আগে UID খুঁজে অ্যাকাউন্ট যাচাই করুন',true);return;}
+ if(!login&&!txn){toast('যে পাসওয়ার্ড বদলাবেন সেটি লিখুন',true);return;}
+ try{
+   const patch={}; if(login)patch.password=login; if(txn)patch.transactionPassword=txn;
+   await update(ref(db,`users/${uid}`),patch);
+   $('resetLoginPassword').value='';$('resetTransactionPassword').value='';
+   toast('নতুন পাসওয়ার্ড সেভ হয়েছে');
+ }catch(err){toast('পাসওয়ার্ড আপডেট হয়নি: '+err.message,true);}
+});
+
+let controlLoadedUid = null;
+$('controlLookup')?.addEventListener('click', async()=>{
+  const uid=$('controlUid').value.trim(), box=$('controlResult');
+  if(!uid){toast('কাস্টমার UID দিন',true);return;}
+  box.style.display='block';box.textContent='অ্যাকাউন্ট খোঁজা হচ্ছে…';
+  try{
+    const snap=await get(ref(db,`users/${uid}`));
+    if(!snap.exists()){controlLoadedUid=null;box.textContent='এই UID-এর অ্যাকাউন্ট পাওয়া যায়নি।';return;}
+    const u=snap.val()||{};controlLoadedUid=uid;
+    $('homeMessageInput').value=String(u.homeMessage||'');
+    const state=String(u.accountStatus||'active').toLowerCase();
+    box.innerHTML=`<b>অ্যাকাউন্ট পাওয়া গেছে</b><br>নাম: ${safe(getUserName(uid,u))}<br>UID: <code>${safe(uid)}</code><br>অবস্থা: <b>${safe(state)}</b><br>হোম মেসেজ: ${u.homeMessage?'<b>সেট করা আছে</b>':'নেই'}`;
+  }catch(e){controlLoadedUid=null;box.textContent='অ্যাকাউন্ট পড়া যায়নি: '+e.message;}
+});
+async function setAccountState(state){
+  const uid=$('controlUid').value.trim();
+  if(!uid||controlLoadedUid!==uid){toast('আগে UID দিয়ে অ্যাকাউন্ট খুঁজুন',true);return;}
+  const label=state==='blocked'?'ব্লক':state==='banned'?'ব্যান':'আনব্লক';
+  const ok=await showConfirm(`${uid} অ্যাকাউন্টটি ${label} করবেন?`,'অ্যাকাউন্ট কন্ট্রোল');if(!ok)return;
+  try{
+    await update(ref(db,`users/${uid}`),{accountStatus:state,isBlocked:state!=='active',isBanned:state==='banned',accountStatusUpdatedAt:new Date().toISOString()});
+    $('controlLookup').click();toast(`অ্যাকাউন্ট ${label} করা হয়েছে`);
+    try{await push(ref(db,'admin_logs'),{action:`account_${state}`,uid,at:new Date().toISOString()});}catch(e){}
+  }catch(e){toast('অ্যাকাউন্ট আপডেট হয়নি: '+e.message,true);}
+}
+$('blockAccountBtn')?.addEventListener('click',()=>setAccountState('blocked'));
+$('banAccountBtn')?.addEventListener('click',()=>setAccountState('banned'));
+$('unblockAccountBtn')?.addEventListener('click',()=>setAccountState('active'));
+$('sendHomeMessage')?.addEventListener('click',async()=>{
+  const uid=$('controlUid').value.trim(),message=$('homeMessageInput').value.trim();
+  if(!uid||controlLoadedUid!==uid){toast('আগে UID দিয়ে অ্যাকাউন্ট খুঁজুন',true);return;}
+  if(!message){toast('মেসেজ লিখুন',true);return;}
+  try{await update(ref(db,`users/${uid}`),{homeMessage:message,homeMessageEnabled:true,homeMessageUpdatedAt:new Date().toISOString()});toast('হোম স্ক্রিনের মেসেজ সেভ হয়েছে');$('controlLookup').click();}
+  catch(e){toast('মেসেজ পাঠানো যায়নি: '+e.message,true);}
+});
+$('clearHomeMessage')?.addEventListener('click',async()=>{
+  const uid=$('controlUid').value.trim();if(!uid||controlLoadedUid!==uid){toast('আগে UID দিয়ে অ্যাকাউন্ট খুঁজুন',true);return;}
+  try{await update(ref(db,`users/${uid}`),{homeMessage:'',homeMessageEnabled:false,homeMessageUpdatedAt:new Date().toISOString()});$('homeMessageInput').value='';toast('হোম স্ক্রিনের মেসেজ বন্ধ করা হয়েছে');$('controlLookup').click();}
+  catch(e){toast('মেসেজ বন্ধ করা যায়নি: '+e.message,true);}
+});
+
+function formatBonus(b){return b.type==='percent'?`${Number(b.value)||0}%`:`${money(b.value)}`;}
+function renderBonusList(){
+  const list=$('bonusList');if(!list)return;
+  const bonuses=settingsData?.bonuses||{};
+  const entries=Object.entries(bonuses).filter(([k,v])=>v&&typeof v==='object');
+  if(!entries.length){list.innerHTML='<div class="empty">এখনো কোনো বোনাস যোগ করা হয়নি</div>';return;}
+  list.innerHTML=entries.map(([id,b])=>{
+    const start=b.startAt?timeLabel(b.startAt):'এখন থেকে';
+    const end=b.endAt?timeLabel(b.endAt):'নির্দিষ্ট শেষ সময় নেই';
+    return `<div class="settings-method" style="margin-bottom:10px"><div class="card-head"><b>${safe(b.name||'নামহীন বোনাস')}</b><span class="status ${b.active?'approved':'rejected'}">${b.active?'চালু':'বন্ধ'}</span></div><div class="muted">বোনাস: <b>${safe(formatBonus(b))}</b> • ন্যূনতম ডিপোজিট: ${money(b.minDeposit||0)}<br>মেয়াদ: ${safe(start)} — ${safe(end)}<br>${b.maxBonus?`সর্বোচ্চ বোনাস: ${money(b.maxBonus)}`:'সর্বোচ্চ সীমা নেই'}</div><div class="row-actions" style="margin-top:10px"><button class="btn ${b.active?'secondary':'green'} small" data-bonus-action="toggle" data-bonus-id="${safe(id)}">${b.active?'বন্ধ করুন':'চালু করুন'}</button><button class="btn red small" data-bonus-action="delete" data-bonus-id="${safe(id)}">মুছে ফেলুন</button></div></div>`;
+  }).join('');
+}
+$('bonusForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('bonusName').value.trim(),type=$('bonusType').value,value=Number($('bonusValue').value),minDeposit=Number($('bonusMinDeposit').value||0),maxBonus=$('bonusMax').value===''?null:Number($('bonusMax').value);
+  const startRaw=$('bonusStart').value,endRaw=$('bonusEnd').value;
+  if(!name||!Number.isFinite(value)||value<=0||!Number.isFinite(minDeposit)||minDeposit<0||(maxBonus!==null&&(!Number.isFinite(maxBonus)||maxBonus<0))){toast('বোনাসের তথ্য সঠিকভাবে পূরণ করুন',true);return;}
+  const startAt=startRaw?new Date(startRaw).toISOString():null,endAt=endRaw?new Date(endRaw).toISOString():null;
+  if(startAt&&endAt&&new Date(endAt)<=new Date(startAt)){toast('শেষের সময় শুরুর সময়ের পরে হতে হবে',true);return;}
+  try{
+    const bonusRef=push(ref(db,'settings/bonuses'));
+    await update(bonusRef,{name,type,value,minDeposit,maxBonus,startAt,endAt,active:true,createdAt:new Date().toISOString()});
+    $('bonusForm').reset();$('bonusMinDeposit').value='0';toast('নতুন বোনাস লিস্টে যোগ হয়েছে');
+    const snap=await get(ref(db,'settings'));settingsData=snap.exists()?snap.val():{};renderBonusList();
+  }catch(err){toast('বোনাস সেভ হয়নি: '+err.message,true);}
+});
+$('bonusList')?.addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-bonus-action]');if(!btn)return;
+  const id=btn.dataset.bonusId,action=btn.dataset.bonusAction;if(!id)return;
+  const current=settingsData?.bonuses?.[id];if(!current)return;
+  if(action==='delete'){
+    const ok=await showConfirm('এই বোনাসটি স্থায়ীভাবে মুছে ফেলবেন?','বোনাস মুছে ফেলা');if(!ok)return;
+    try{await remove(ref(db,`settings/bonuses/${id}`));toast('বোনাস মুছে ফেলা হয়েছে');}
+    catch(err){toast('বোনাস মুছতে সমস্যা: '+err.message,true);}
+  }else{
+    try{await update(ref(db,`settings/bonuses/${id}`),{active:!current.active,updatedAt:new Date().toISOString()});toast(current.active?'বোনাস বন্ধ করা হয়েছে':'বোনাস চালু করা হয়েছে');}
+    catch(err){toast('বোনাস আপডেট হয়নি: '+err.message,true);}
+  }
+  const snap=await get(ref(db,'settings'));settingsData=snap.exists()?snap.val():{};renderBonusList();
+});
+$('reloadBonuses')?.addEventListener('click',async()=>{try{const snap=await get(ref(db,'settings'));settingsData=snap.exists()?snap.val():{};renderBonusList();toast('বোনাস লিস্ট রিফ্রেশ হয়েছে');}catch(e){toast('বোনাস লোড হয়নি: '+e.message,true);}});
+
+function calculateDepositBonus(item){
+  const amount=Number(item?.amount)||0;
+  const selectedId=item?.bonusId||item?.selectedBonusId||item?.bonus_id||'';
+  const bonus=selectedId?settingsData?.bonuses?.[selectedId]:null;
+  if(bonus){
+    if(!bonus.active||amount<Number(bonus.minDeposit||0))return 0;
+    const now=Date.now();
+    if(bonus.startAt&&now<new Date(bonus.startAt).getTime())return 0;
+    if(bonus.endAt&&now>new Date(bonus.endAt).getTime())return 0;
+    let value=bonus.type==='percent'?amount*Number(bonus.value||0)/100:Number(bonus.value||0);
+    if(bonus.maxBonus!==null&&bonus.maxBonus!==undefined&&bonus.maxBonus!=='')value=Math.min(value,Number(bonus.maxBonus)||0);
+    return Math.max(0,Math.round(value*100)/100);
+  }
+  return Math.max(0,Math.round((Number(item?.bonusAmount)||0)*100)/100);
+}
+</script>
+</body>
+</html>
